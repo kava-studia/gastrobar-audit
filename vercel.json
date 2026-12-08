@@ -1,22 +1,26 @@
 {
-  "rewrites": [
-    { "source": "/", "destination": "/api/page" },
-    { "source": "/api/model", "destination": "/ar/assets/shrimp-v12.glb" }
-  ],
-  "headers": [
+  "routes": [
+    { "src": "^/$", "dest": "/api/page" },
     {
-      "source": "/ar/assets/shrimp-v12.glb",
-      "headers": [
-        { "key": "Content-Type", "value": "model/gltf-binary" },
-        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
-      ]
+      "src": "^/ar/assets/shrimp-v12\\.glb$",
+      "headers": {
+        "Content-Type": "model/gltf-binary",
+        "Cache-Control": "public, max-age=31536000, immutable"
+      },
+      "continue": true
     },
     {
-      "source": "/ar/assets/shrimp-v12.usdz",
-      "headers": [
-        { "key": "Content-Type", "value": "model/vnd.usdz+zip" },
-        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
-      ]
+      "src": "^/ar/assets/shrimp-v12\\.usdz$",
+      "headers": {
+        "Content-Type": "model/vnd.usdz+zip",
+        "Cache-Control": "public, max-age=31536000, immutable"
+      },
+      "continue": true
+    },
+    {
+      "src": "^/api/model$",
+      "dest": "/ar/assets/shrimp-v12.glb",
+      "headers": { "Content-Type": "model/gltf-binary" }
     }
   ]
 }
