@@ -1,8 +1,22 @@
 {
-  "routes": [
+  "rewrites": [
+    { "source": "/", "destination": "/api/page" },
+    { "source": "/api/model", "destination": "/ar/assets/shrimp-v12.glb" }
+  ],
+  "headers": [
     {
-      "src": "^/$",
-      "dest": "/api/page"
+      "source": "/ar/assets/shrimp-v12.glb",
+      "headers": [
+        { "key": "Content-Type", "value": "model/gltf-binary" },
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    },
+    {
+      "source": "/ar/assets/shrimp-v12.usdz",
+      "headers": [
+        { "key": "Content-Type", "value": "model/vnd.usdz+zip" },
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
     }
   ]
 }
